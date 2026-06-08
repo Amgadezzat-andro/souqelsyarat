@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'welcome_title' => 'Welcome to Souq El Sayarat',
+    'welcome_subtitle' => 'Your trusted partner for buying and selling used cars',
+    'featured_cars' => 'Featured Cars',
+    'latest_offers' => 'Latest Offers',
+    'why_choose_us' => 'Why Choose Us',
+    'quality_guarantee' => 'Quality Guarantee',
+    'quality_desc' => 'All our cars undergo thorough inspection before sale',
+    'best_prices' => 'Best Prices',
+    'best_prices_desc' => 'Competitive pricing and flexible payment options',
+    'easy_financing' => 'Easy Financing',
+    'easy_financing_desc' => 'Multiple financing options with easy approval',
+    'after_sales' => 'After Sales Service',
+    'after_sales_desc' => 'Complete support even after your purchase',
+    'view_all_cars' => 'View All Cars',
+    'view_all_offers' => 'View All Offers',
+    'calculate_installment' => 'Calculate Installment',
+    'latest_cars' => 'Latest Cars',
+    'learn_more' => 'Learn More',
+    'valid_until' => 'Valid Until',
+    'badge_new' => 'New',
+    'badge_used' => 'Used',
+    // Homepage promos
+    'browse_new' => 'Browse New Cars',
+    'browse_used' => 'Browse Used Cars',
+    'new_subcopy' => 'Discover the latest models with flexible financing and full warranty.',
+    'used_subcopy' => 'Inspected and certified used cars with a 1-year mechanical warranty.',
+];

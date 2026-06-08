@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Global scroll-animate styles ===
+	 Add this to resources/css/app.css (bottom).
+*/
+.scroll-animate {
+	opacity: 0;
+	transform: translateY(24px) scale(1);
+	transition: opacity 900ms cubic-bezier(.2,.8,.2,1),
+							transform 900ms cubic-bezier(.2,.8,.2,1);
+}
+
+.scroll-animate.active {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+/* small SVG micro-animation inside animated elements */
+.scroll-animate svg {
+	opacity: 0;
+	transform: translateY(6px) scale(.98);
+	transition: opacity 700ms ease, transform 700ms ease;
+}
+.scroll-animate.active svg {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+/* modest hover scale (scoped) */
+.scroll-animate:hover {
+	transform: translateY(0) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scroll-animate,
+	.scroll-animate svg,
+	.scroll-animate:hover {
+		transition: none !important;
+		transform: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* End scroll-animate styles */

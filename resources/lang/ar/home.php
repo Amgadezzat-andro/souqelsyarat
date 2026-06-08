@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'welcome_title' => 'مرحباً بك في سوق السيارات',
+    'welcome_subtitle' => 'شريكك الموثوق لشراء وبيع السيارات المستعملة',
+    'featured_cars' => 'السيارات المميزة',
+    'latest_offers' => 'أحدث العروض',
+    'why_choose_us' => 'لماذا تختارنا',
+    'quality_guarantee' => 'ضمان الجودة',
+    'quality_desc' => 'جميع سياراتنا تخضع لفحص شامل قبل البيع',
+    'best_prices' => 'أفضل الأسعار',
+    'best_prices_desc' => 'أسعار تنافسية وخيارات دفع مرنة',
+    'easy_financing' => 'تمويل سهل',
+    'easy_financing_desc' => 'خيارات تمويل متعددة مع موافقة سهلة',
+    'after_sales' => 'خدمة ما بعد البيع',
+    'after_sales_desc' => 'دعم كامل حتى بعد الشراء',
+    'view_all_cars' => 'عرض جميع السيارات',
+    'view_all_offers' => 'عرض جميع العروض',
+    'calculate_installment' => 'احسب القسط',
+    'latest_cars' => 'أحدث السيارات',
+    'learn_more' => 'اعرف المزيد',
+    'valid_until' => 'ساري حتى',
+    'badge_new' => 'جديد',
+    'badge_used' => 'مستعمل',
+    // Homepage promos
+    'browse_new' => 'تصفح السيارات الجديدة',
+    'browse_used' => 'تصفح السيارات المستعملة',
+    'new_subcopy' => 'اكتشف أحدث الموديلات مع تمويل مرن وضمان كامل.',
+    'used_subcopy' => 'سيارات مستعملة مفحوصة ومعتمدة بضمان ميكانيكي لمدة سنة.',
+];

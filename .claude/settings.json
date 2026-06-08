@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(php artisan *)",
+      "Bash(php /var/www/vhosts/souqelsyarat.com/new.souqelsyarat.com/artisan view:clear)",
+      "Bash(php /var/www/vhosts/souqelsyarat.com/new.souqelsyarat.com/artisan cache:clear)",
+      "Bash(php /var/www/vhosts/souqelsyarat.com/new.souqelsyarat.com/artisan migrate --force)",
+      "Bash(php /var/www/vhosts/souqelsyarat.com/new.souqelsyarat.com/artisan config:clear)",
+      "Bash(php /var/www/vhosts/souqelsyarat.com/new.souqelsyarat.com/artisan tinker '--execute=echo '\\\\''Total offers: '\\\\''.\\\\App\\\\Models\\\\Offer::count\\(\\).PHP_EOL; \\\\App\\\\Models\\\\Offer::orderBy\\('\\\\''id'\\\\''\\)->get\\(['\\\\''id'\\\\'','\\\\''title'\\\\'','\\\\''validity'\\\\'','\\\\''is_active'\\\\'']\\)->each\\(fn\\($o\\)=>print\\($o->id.'\\\\'' | '\\\\''.$o->title.'\\\\'' | '\\\\''.\\($o->validity?->format\\('\\\\''Y-m-d'\\\\''\\)??'\\\\''permanent'\\\\''\\).'\\\\'' | active='\\\\''.\\(int\\)$o->is_active.PHP_EOL\\)\\);')",
+      "Bash(php /var/www/vhosts/souqelsyarat.com/new.souqelsyarat.com/artisan tinker '--execute= *)"
+    ]
+  }
+}
