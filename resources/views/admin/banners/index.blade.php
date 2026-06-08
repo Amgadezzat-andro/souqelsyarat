@@ -26,6 +26,7 @@
                     <tr>
                         <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Preview</th>
                         <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Title</th>
+                        <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Type</th>
                         <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
                         <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Order</th>
                         <th class="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Created</th>
@@ -37,16 +38,34 @@
                         <tr data-id="{{ $banner->id }}" class="hover:bg-gray-50/60 transition">
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="text-center">
-                                        <img src="{{ $banner->desktop_image_url }}" alt="Desktop"
-                                             class="w-20 h-12 object-cover rounded-md ring-1 ring-gray-200">
-                                        <span class="block text-[10px] text-gray-400 mt-1">Desktop</span>
-                                    </div>
-                                    <div class="text-center">
-                                        <img src="{{ $banner->mobile_image_url }}" alt="Mobile"
-                                             class="w-9 h-12 object-cover rounded-md ring-1 ring-gray-200">
-                                        <span class="block text-[10px] text-gray-400 mt-1">Mobile</span>
-                                    </div>
+                                    @if($banner->video)
+                                        <div class="text-center">
+                                            <video src="{{ $banner->video_url }}" muted preload="metadata"
+                                                   class="w-20 h-12 object-cover rounded-md ring-1 ring-gray-200 bg-gray-900"></video>
+                                            <span class="block text-[10px] text-gray-400 mt-1">Video</span>
+                                        </div>
+                                    @endif
+                                    @if($banner->desktop_image)
+                                        <div class="text-center">
+                                            <img src="{{ $banner->desktop_image_url }}" alt="Desktop"
+                                                 class="w-20 h-12 object-cover rounded-md ring-1 ring-gray-200">
+                                            <span class="block text-[10px] text-gray-400 mt-1">Desktop</span>
+                                        </div>
+                                    @endif
+                                    @if($banner->mobile_image)
+                                        <div class="text-center">
+                                            <img src="{{ $banner->mobile_image_url }}" alt="Mobile"
+                                                 class="w-9 h-12 object-cover rounded-md ring-1 ring-gray-200">
+                                            <span class="block text-[10px] text-gray-400 mt-1">Mobile</span>
+                                        </div>
+                                    @endif
+                                    @unless($banner->video || $banner->desktop_image || $banner->mobile_image)
+                                        <div class="w-20 h-12 flex items-center justify-center rounded-md ring-1 ring-gray-200 bg-gray-50 text-gray-300">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
+                                    @endunless
                                 </div>
                             </td>
                             <td class="px-6 py-4">
@@ -54,6 +73,12 @@
                                 @if($banner->title_ar)
                                     <div class="text-sm text-gray-500" dir="rtl">{{ $banner->title_ar }}</div>
                                 @endif
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full
+                                    {{ $banner->category === \App\Models\Banner::CATEGORY_SLIDER ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700' }}">
+                                    {{ $banner->category_label }}
+                                </span>
                             </td>
                             <td class="px-6 py-4">
                                 <button class="toggle-status inline-flex items-center px-3 py-1 text-xs font-medium rounded-full transition

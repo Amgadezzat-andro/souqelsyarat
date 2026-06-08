@@ -213,9 +213,10 @@
                     <a href="{{ route('contact') }}" class="text-white hover:text-brand-primary transition {{ request()->routeIs('contact') ? 'text-brand-primary font-semibold' : '' }}">
                         {{ __('navigation.contact') }}
                     </a>
-                    <a href="{{ route('installment.calculator') }}" class="text-white hover:text-brand-primary transition {{ request()->routeIs('installment.calculator') ? 'text-brand-primary font-semibold' : '' }}">
+                    {{-- Installment Calculator link hidden (route still active, page reachable by URL) --}}
+                    {{-- <a href="{{ route('installment.calculator') }}" class="text-white hover:text-brand-primary transition {{ request()->routeIs('installment.calculator') ? 'text-brand-primary font-semibold' : '' }}">
                         {{ __('navigation.calculator') }}
-                    </a>
+                    </a> --}}
 
                     <!-- Search Icon -->
                     <button @click="searchOpen = true" class="text-white hover:text-brand-primary transition rounded-lg hover:bg-white/10" aria-label="{{ app()->getLocale() === 'ar' ? 'بحث' : 'Search' }}">
@@ -288,9 +289,10 @@
                 <a href="{{ route('contact') }}" class="block px-4 py-2 rounded-lg hover:bg-gray-700/50 {{ request()->routeIs('contact') ? 'bg-brand-primary/10 text-brand-primary' : 'text-white' }}">
                     {{ __('navigation.contact') }}
                 </a>
-                <a href="{{ route('installment.calculator') }}" class="block px-4 py-2 rounded-lg hover:bg-gray-700/50 {{ request()->routeIs('installment.calculator') ? 'bg-brand-primary/10 text-brand-primary' : 'text-white' }}">
+                {{-- Installment Calculator link hidden (route still active, page reachable by URL) --}}
+                {{-- <a href="{{ route('installment.calculator') }}" class="block px-4 py-2 rounded-lg hover:bg-gray-700/50 {{ request()->routeIs('installment.calculator') ? 'bg-brand-primary/10 text-brand-primary' : 'text-white' }}">
                     {{ __('navigation.calculator') }}
-                </a>
+                </a> --}}
 
                 <!-- Language Switcher Mobile -->
                 <div class="flex items-center space-x-2 px-4 pt-4 border-t {{ app()->getLocale() === 'ar' ? 'space-x-reverse' : '' }}">
@@ -528,7 +530,8 @@
                     <ul class="space-y-2">
                         <li><a href="{{ route('buy.form') }}" class="text-gray-400 hover:text-white transition">{{ __('navigation.buy') }}</a></li>
                         <li><a href="{{ route('sell.form') }}" class="text-gray-400 hover:text-white transition">{{ __('navigation.sell') }}</a></li>
-                        <li><a href="{{ route('installment.calculator') }}" class="text-gray-400 hover:text-white transition">{{ __('navigation.calculator') }}</a></li>
+                        {{-- Installment Calculator link hidden (route still active, page reachable by URL) --}}
+                        {{-- <li><a href="{{ route('installment.calculator') }}" class="text-gray-400 hover:text-white transition">{{ __('navigation.calculator') }}</a></li> --}}
                         <li><a href="{{ route('map') }}" class="text-gray-400 hover:text-white transition">{{ __('navigation.location') }}</a></li>
                     </ul>
                 </div>

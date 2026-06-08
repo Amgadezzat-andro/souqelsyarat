@@ -40,16 +40,27 @@
         <span class="text-sm text-gray-500">Created: <span class="font-medium text-gray-700">{{ $banner->created_at->format('M d, Y') }}</span></span>
     </div>
 
-    {{-- Images --}}
+    {{-- Media --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Desktop</p>
-            <img src="{{ $banner->desktop_image_url }}" alt="Desktop banner" class="w-full rounded-lg ring-1 ring-gray-200">
-        </div>
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Mobile</p>
-            <img src="{{ $banner->mobile_image_url }}" alt="Mobile banner" class="w-full max-w-[220px] mx-auto rounded-lg ring-1 ring-gray-200">
-        </div>
+        @if($banner->video)
+            <div class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Video</p>
+                <video src="{{ $banner->video_url }}" controls muted
+                       class="w-full max-h-[420px] rounded-lg ring-1 ring-gray-200 bg-gray-900"></video>
+            </div>
+        @endif
+        @if($banner->desktop_image)
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Desktop</p>
+                <img src="{{ $banner->desktop_image_url }}" alt="Desktop banner" class="w-full rounded-lg ring-1 ring-gray-200">
+            </div>
+        @endif
+        @if($banner->mobile_image)
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Mobile</p>
+                <img src="{{ $banner->mobile_image_url }}" alt="Mobile banner" class="w-full max-w-[220px] mx-auto rounded-lg ring-1 ring-gray-200">
+            </div>
+        @endif
     </div>
 
     {{-- Details --}}

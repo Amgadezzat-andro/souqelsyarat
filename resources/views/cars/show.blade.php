@@ -226,14 +226,14 @@
                     </div>
                 </div>
 
-                <!-- Installment Calculator Widget -->
-                <div class="bg-gray-100 p-4 rounded-lg mb-6">
+                {{-- Installment Calculator Widget hidden (route still active, page reachable by URL) --}}
+                {{-- <div class="bg-gray-100 p-4 rounded-lg mb-6">
                     <h3 class="font-bold text-lg mb-3">{{ app()->getLocale() === 'ar' ? 'حساب القسط' : 'Calculate Installment' }}</h3>
                     <a href="{{ route('installment.calculator') }}?car_price={{ $car->price }}"
                        class="block w-full text-center bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
                         {{ app()->getLocale() === 'ar' ? 'افتح الحاسبة' : 'Open Calculator' }}
                     </a>
-                </div>
+                </div> --}}
 
                 <!-- Contact Buttons -->
                 @php

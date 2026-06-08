@@ -7,84 +7,89 @@
         $hotline = \App\Models\Setting::get('contact_hotline');
     @endphp
     <!-- Banner Slider -->
+    @if(($sliderBanners ?? collect())->count())
     <section class="relative w-full overflow-hidden banner-section pb-4">
         <!-- Hotline Display -->
         <div class="hotline-position z-20 scroll-animate attention bg-black/50 text-white px-4 py-2 rounded-lg">
             {{ app()->getLocale() === 'ar' ? 'خط الساخن: 17508' : 'Hot line: 17508' }}
         </div>
         <div id="bannerSlider" class="relative w-full h-full">
-            <!-- Slide 1 -->
-            <div class="banner-slide active absolute inset-0">
-                <video autoplay muted loop playsinline preload="auto" class="w-full h-full ">
-                    <source src="{{ asset('assets/' . (app()->getLocale() === 'ar' ? '2222.mp4' : '2222 انجلش.mp4')) }}" type="video/mp4">
-                    <p>Your browser does not support the video tag.</p>
-                </video>
-            </div>
-            <!-- Slide 2 -->
-            <div class="banner-slide absolute inset-0">
-                <video muted loop playsinline preload="metadata" class="w-full h-full">
-                    <source src="{{ asset('assets/' . (app()->getLocale() === 'ar' ? 'سوق٢.mp4' : 'سوق 1 انجلش.mp4')) }}" type="video/mp4">
-                    <p>Your browser does not support the video tag.</p>
-                </video>
-            </div>
+            @foreach($sliderBanners as $i => $banner)
+                <div class="banner-slide {{ $i === 0 ? 'active' : '' }} absolute inset-0">
+                    @if($banner->link_url)
+                        <a href="{{ $banner->link_url }}" class="block w-full h-full">
+                    @endif
+                        @if($banner->video)
+                            <video {{ $i === 0 ? 'autoplay' : '' }} muted loop playsinline preload="{{ $i === 0 ? 'auto' : 'metadata' }}"
+                                   class="w-full h-full object-cover" @if($banner->desktop_image) poster="{{ $banner->desktop_image_url }}" @endif>
+                                <source src="{{ $banner->video_url }}" type="video/mp4">
+                                <p>Your browser does not support the video tag.</p>
+                            </video>
+                        @else
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="{{ $banner->mobile_image_url }}">
+                                <img src="{{ $banner->desktop_image_url }}" alt="{{ $banner->localized_title }}"
+                                     class="w-full h-full object-cover" width="1920" height="800" loading="{{ $i === 0 ? 'eager' : 'lazy' }}">
+                            </picture>
+                        @endif
+                    @if($banner->link_url)
+                        </a>
+                    @endif
+                </div>
+            @endforeach
         </div>
-        <!-- Navigation -->
-        <button class="slider-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition z-10">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-        </button>
-        <button class="slider-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition z-10">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-        </button>
-        <!-- Dots -->
-        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
-            <div class="slider-dot w-3 h-3 bg-white rounded-full cursor-pointer"></div>
-            <div class="slider-dot w-3 h-3 bg-white/50 rounded-full cursor-pointer"></div>
-        </div>
+        @if($sliderBanners->count() > 1)
+            <!-- Navigation -->
+            <button class="slider-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <button class="slider-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+            <!-- Dots -->
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+                @foreach($sliderBanners as $i => $banner)
+                    <div class="slider-dot w-3 h-3 {{ $i === 0 ? 'bg-white' : 'bg-white/50' }} rounded-full cursor-pointer"></div>
+                @endforeach
+            </div>
+        @endif
     </section>
+    @endif
        <!-- Why Choose Us Section -->
 
 
     <!-- Selector Hero (full width split, image backgrounds) -->
-
+    @if(($underBanners ?? collect())->count())
     <section class="py-0">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
-            <!-- NEW side -->
-            <a href="{{ route('cars.new') }}" class="relative block w-full group hero-animate" style="min-height: calc(100vh - 120px);">
-                <div class="absolute inset-0 hero-bg" style="background-image: url('{{ app()->getLocale() === 'ar' ? asset('assets/new ar.jpg') : asset('assets/website banner-en.jpg')}}'); background-position: 50%;"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
-                <div class="relative h-full flex items-end p-6 sm:p-8 lg:p-12 text-white">
-                    <div class="max-w-xl">
-                        <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2 scroll-animate">NEW CARS</h3>
-                        <p class="text-white/90 mb-5 md:text-lg">{{ __('home.new_subcopy') }}</p>
-                        <span class="inline-flex items-center gap-2 hero-cta px-5 py-3 rounded-lg font-semibold shadow-md transition scroll-animate" style="background: linear-gradient(90deg,#E26A18,#FFB075); color: #fff;">
-                            {{ __('home.browse_new') }}
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
-                        </span>
+            {{-- Admin-managed under-slider banners (New / Used split) --}}
+            @foreach($underBanners as $banner)
+                <a href="{{ $banner->link_url ?: '#' }}" class="relative block w-full group hero-animate" style="min-height: calc(100vh - 120px);">
+                    <div class="absolute inset-0 hero-bg" style="background-image: url('{{ $banner->desktop_image_url }}'); background-position: 50%;"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
+                    <div class="relative h-full flex items-end p-6 sm:p-8 lg:p-12 text-white">
+                        <div class="max-w-xl">
+                            <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2 scroll-animate">{{ $banner->localized_title }}</h3>
+                            @if($banner->localized_description)
+                                <p class="text-white/90 mb-5 md:text-lg">{{ $banner->localized_description }}</p>
+                            @endif
+                            @if($banner->localized_button_text)
+                                <span class="inline-flex items-center gap-2 hero-cta px-5 py-3 rounded-lg font-semibold shadow-md transition scroll-animate" style="background: linear-gradient(90deg,#E26A18,#FFB075); color: #fff;">
+                                    {{ $banner->localized_button_text }}
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                                </span>
+                            @endif
+                        </div>
                     </div>
-                </div>
-            </a>
-
-            <!-- USED side -->
-            <a href="{{ route('cars.used') }}" class="relative block w-full group hero-animate" style="min-height: calc(100vh - 120px);">
-                <div class="absolute inset-0 hero-bg" style="background-image: url('{{ app()->getLocale() === 'ar' ? asset('assets/used ar.jpg') : '/images/home/new/mobile.jpg' }}'); background-position: center;"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
-                <div class="relative h-full flex items-end p-6 sm:p-8 lg:p-12 text-white">
-                    <div class="max-w-xl">
-                        <h3 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2 scroll-animate">USED CARS</h3>
-                        <p class="text-white/90 mb-5 md:text-lg">{{ __('home.used_subcopy') }}</p>
-                        <span class="inline-flex items-center gap-2 hero-cta px-5 py-3 rounded-lg font-semibold shadow-md transition scroll-animate" style="background: linear-gradient(90deg,#E26A18,#FFB075); color: #fff;">
-                            {{ __('home.browse_used') }}
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
-                        </span>
-                    </div>
-                </div>
-            </a>
+                </a>
+            @endforeach
         </div>
     </section>
+    @endif
 
  
 

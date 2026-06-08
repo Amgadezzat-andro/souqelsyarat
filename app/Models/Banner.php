@@ -9,13 +9,32 @@ class Banner extends Model
 {
     use HasFactory;
 
+    /** Top rotating hero slider on the homepage */
+    const CATEGORY_SLIDER = 'homepage_slider';
+
+    /** New / Used split panels shown directly under the slider */
+    const CATEGORY_UNDER_SLIDER = 'under_slider';
+
+    /**
+     * Available banner categories => human label.
+     */
+    public static function categories(): array
+    {
+        return [
+            self::CATEGORY_SLIDER => 'Homepage Slider',
+            self::CATEGORY_UNDER_SLIDER => 'Under Slider (New / Used)',
+        ];
+    }
+
     protected $fillable = [
+        'category',
         'title',
         'title_ar',
         'description',
         'description_ar',
         'desktop_image',
         'mobile_image',
+        'video',
         'link_url',
         'button_text',
         'button_text_ar',
@@ -45,6 +64,22 @@ class Banner extends Model
     }
 
     /**
+     * Scope to filter by category
+     */
+    public function scopeCategory($query, $category)
+    {
+        return $query->where('category', $category);
+    }
+
+    /**
+     * Human readable category label
+     */
+    public function getCategoryLabelAttribute()
+    {
+        return self::categories()[$this->category] ?? $this->category;
+    }
+
+    /**
      * Get the desktop image URL
      */
     public function getDesktopImageUrlAttribute()
@@ -58,6 +93,14 @@ class Banner extends Model
     public function getMobileImageUrlAttribute()
     {
         return asset('images/banners/mobile/' . $this->mobile_image);
+    }
+
+    /**
+     * Get the video URL (null when the banner has no video)
+     */
+    public function getVideoUrlAttribute()
+    {
+        return $this->video ? asset('images/banners/videos/' . $this->video) : null;
     }
 
     /**

@@ -60,8 +60,8 @@ Route::get('/sell', [LeadController::class, 'showSellForm'])->name('sell.form');
 Route::post('/sell', [LeadController::class, 'storeSellForm'])->name('sell.store');
 
 // Installment Calculator
-Route::get('/installment-calculator', [InstallmentController::class, 'index'])->name('installment.calculator');
-Route::post('/installment-calculator', [InstallmentController::class, 'calculate'])->name('installment.calculate');
+// Route::get('/installment-calculator', [InstallmentController::class, 'index'])->name('installment.calculator');
+// Route::post('/installment-calculator', [InstallmentController::class, 'calculate'])->name('installment.calculate');
 
 // SEO Routes
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.index');

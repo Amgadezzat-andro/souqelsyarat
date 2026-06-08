@@ -32,9 +32,13 @@ class PageController extends Controller
             return Offer::latest()->take(3)->get();
         });
 
-        $banners = Cache::remember('home:banners', 300, function() {
-            return Banner::active()->ordered()->get();
-        });
+        $banners =// Cache::remember('home:banners', 300, function() {
+             Banner::active()->ordered()->get();
+        // });
+
+        // Split banners by where they render on the homepage
+        $sliderBanners = $banners->where('category', Banner::CATEGORY_SLIDER)->values();
+        $underBanners = $banners->where('category', Banner::CATEGORY_UNDER_SLIDER)->values();
 
         // SEO Data
         $seoData = SeoService::getHomepageMeta();
@@ -44,7 +48,9 @@ class PageController extends Controller
             'featuredCars' => $featuredCars,
             'latestCars' => $latestCars,
             'latestOffers' => $latestOffers,
-            'banners' => $banners,
+            // 'banners' => $banners,
+            'sliderBanners' => $sliderBanners,
+            'underBanners' => $underBanners,
             'seoTitle' => $seoData['title'],
             'seoDescription' => $seoData['description'],
             'seoKeywords' => $seoData['keywords'],

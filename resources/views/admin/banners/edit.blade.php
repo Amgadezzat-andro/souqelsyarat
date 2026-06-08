@@ -23,6 +23,22 @@
         @csrf
         @method('PUT')
 
+        {{-- Banner Type --}}
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h3 class="text-sm font-semibold text-gray-900 mb-4 pb-3 border-b border-gray-100">Banner Type</h3>
+            <div>
+                <label for="category" class="block text-sm font-medium text-gray-700 mb-1.5">Where should this banner appear? <span class="text-red-500">*</span></label>
+                <select id="category" name="category" required
+                        class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-primary focus:ring-brand-primary @error('category') border-red-400 @enderror">
+                    @foreach(\App\Models\Banner::categories() as $value => $label)
+                        <option value="{{ $value }}" {{ old('category', $banner->category) === $value ? 'selected' : '' }}>{{ $label }}</option>
+                    @endforeach
+                </select>
+                <p class="mt-1.5 text-xs text-gray-500"><strong>Homepage Slider</strong>: the large rotating banner at the top. <strong>Under Slider</strong>: the New / Used split panels right below it (add 2 banners — uses Title, Description &amp; Button as the overlay text).</p>
+                @error('category') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+            </div>
+        </div>
+
         {{-- Content --}}
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
             <h3 class="text-sm font-semibold text-gray-900 mb-4 pb-3 border-b border-gray-100">Content</h3>
@@ -56,7 +72,8 @@
 
         {{-- Images --}}
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h3 class="text-sm font-semibold text-gray-900 mb-4 pb-3 border-b border-gray-100">Images</h3>
+            <h3 class="text-sm font-semibold text-gray-900 mb-1">Images &amp; Video</h3>
+            <p class="text-xs text-gray-500 mb-4 pb-3 border-b border-gray-100">For the homepage slider you can use a video instead of an image. Leave a field empty to keep the current file.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
                     <label for="desktop_image" class="block text-sm font-medium text-gray-700 mb-1.5">Desktop Image</label>
@@ -80,6 +97,17 @@
                     <p class="mt-1.5 text-xs text-gray-500">Leave empty to keep current. Recommended: 768×1024px.</p>
                     @error('mobile_image') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
+                <div class="md:col-span-2">
+                    <label for="video" class="block text-sm font-medium text-gray-700 mb-1.5">Slider Video <span class="text-gray-400 font-normal">(optional)</span></label>
+                    @if($banner->video)
+                        <video src="{{ $banner->video_url }}" controls muted
+                               class="w-full max-w-md h-auto rounded-lg ring-1 ring-gray-200 mb-3"></video>
+                    @endif
+                    <input type="file" id="video" name="video" accept="video/mp4,video/webm,video/ogg"
+                           class="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-brand-primary/10 file:text-brand-primary hover:file:bg-brand-primary/20 cursor-pointer">
+                    <p class="mt-1.5 text-xs text-gray-500">MP4 / WebM / OGG. Max 60MB. Leave empty to keep current. Plays in the homepage slider instead of an image.</p>
+                    @error('video') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                </div>
             </div>
         </div>
 
@@ -89,8 +117,9 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div class="md:col-span-2">
                     <label for="link_url" class="block text-sm font-medium text-gray-700 mb-1.5">Link URL</label>
-                    <input type="url" id="link_url" name="link_url" value="{{ old('link_url', $banner->link_url) }}" placeholder="https://example.com"
+                    <input type="text" id="link_url" name="link_url" value="{{ old('link_url', $banner->link_url) }}" placeholder="/cars/new or https://example.com"
                            class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-primary focus:ring-brand-primary @error('link_url') border-red-400 @enderror">
+                    <p class="mt-1.5 text-xs text-gray-500">A full URL (https://…) or a site path starting with “/” (e.g. /cars/used).</p>
                     @error('link_url') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div>

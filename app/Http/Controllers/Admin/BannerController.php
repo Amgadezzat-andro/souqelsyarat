@@ -7,13 +7,14 @@ use App\Models\Banner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use App\Support\ActivityLogger;
 
 class BannerController extends Controller
 {
     public function index()
     {
-        $banners = Banner::ordered()->get();
+        $banners = Banner::orderBy('category')->ordered()->get();
         return view('admin.banners.index', compact('banners'));
     }
 
@@ -29,9 +30,11 @@ class BannerController extends Controller
             'title_ar' => 'nullable|string|max:255',
             'description' => 'nullable|string|max:1000',
             'description_ar' => 'nullable|string|max:1000',
-            'desktop_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'mobile_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'link_url' => 'nullable|url',
+            'category' => ['required', Rule::in(array_keys(Banner::categories()))],
+            'desktop_image' => 'required_without:video|nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'mobile_image' => 'required_without:video|nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'video' => 'nullable|mimetypes:video/mp4,video/webm,video/ogg|max:61440',
+            'link_url' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/)/'],
             'button_text' => 'nullable|string|max:100',
             'button_text_ar' => 'nullable|string|max:100',
             'is_active' => 'boolean',
@@ -56,10 +59,18 @@ class BannerController extends Controller
             $data['mobile_image'] = $mobileFileName;
         }
 
+        // Handle video upload
+        if ($request->hasFile('video')) {
+            $videoFile = $request->file('video');
+            $videoFileName = 'banner-' . time() . '-video.' . $videoFile->getClientOriginalExtension();
+            $videoFile->move(public_path('images/banners/videos'), $videoFileName);
+            $data['video'] = $videoFileName;
+        }
+
         $banner = Banner::create($data);
 
         // Log activity
-        ActivityLogger::log('created', 'banner', $banner->id, [
+        ActivityLogger::log('banner.created', $banner, [
             'title' => $banner->title,
             'is_active' => $banner->is_active
         ]);
@@ -85,9 +96,11 @@ class BannerController extends Controller
             'title_ar' => 'nullable|string|max:255',
             'description' => 'nullable|string|max:1000',
             'description_ar' => 'nullable|string|max:1000',
+            'category' => ['required', Rule::in(array_keys(Banner::categories()))],
             'desktop_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'mobile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'link_url' => 'nullable|url',
+            'video' => 'nullable|mimetypes:video/mp4,video/webm,video/ogg|max:61440',
+            'link_url' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/)/'],
             'button_text' => 'nullable|string|max:100',
             'button_text_ar' => 'nullable|string|max:100',
             'is_active' => 'boolean',
@@ -122,10 +135,23 @@ class BannerController extends Controller
             $data['mobile_image'] = $mobileFileName;
         }
 
+        // Handle video upload
+        if ($request->hasFile('video')) {
+            // Delete old video
+            if ($banner->video && file_exists(public_path('images/banners/videos/' . $banner->video))) {
+                unlink(public_path('images/banners/videos/' . $banner->video));
+            }
+
+            $videoFile = $request->file('video');
+            $videoFileName = 'banner-' . time() . '-video.' . $videoFile->getClientOriginalExtension();
+            $videoFile->move(public_path('images/banners/videos'), $videoFileName);
+            $data['video'] = $videoFileName;
+        }
+
         $banner->update($data);
 
         // Log activity
-        ActivityLogger::log('updated', 'banner', $banner->id, [
+        ActivityLogger::log('banner.updated', $banner, [
             'title' => $banner->title,
             'is_active' => $banner->is_active
         ]);
@@ -145,10 +171,12 @@ class BannerController extends Controller
             unlink(public_path('images/banners/mobile/' . $banner->mobile_image));
         }
 
+        if ($banner->video && file_exists(public_path('images/banners/videos/' . $banner->video))) {
+            unlink(public_path('images/banners/videos/' . $banner->video));
+        }
+
         // Log activity
-        ActivityLogger::log('deleted', 'banner', $banner->id, [
-            'title' => $banner->title
-        ]);
+        ActivityLogger::log('banner.deleted', null, ['attributes' => $banner->toArray()], $banner->title);
 
         $banner->delete();
 
@@ -161,7 +189,7 @@ class BannerController extends Controller
         $banner->update(['is_active' => !$banner->is_active]);
 
         // Log activity
-        ActivityLogger::log('updated', 'banner', $banner->id, [
+        ActivityLogger::log('banner.updated', $banner, [
             'title' => $banner->title,
             'is_active' => $banner->is_active
         ]);
@@ -186,7 +214,7 @@ class BannerController extends Controller
         }
 
         // Log activity
-        ActivityLogger::log('reordered', 'banner', null, [
+        ActivityLogger::log('banner.reordered', null, [
             'count' => count($request->banners)
         ]);
 
