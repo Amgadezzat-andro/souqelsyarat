@@ -16,12 +16,9 @@
         <div id="bannerSlider" class="relative w-full h-full">
             @foreach($sliderBanners as $i => $banner)
                 <div class="banner-slide {{ $i === 0 ? 'active' : '' }} absolute inset-0">
-                    @if($banner->link_url)
-                        <a href="{{ $banner->link_url }}" class="block w-full h-full">
-                    @endif
                         @if($banner->video)
                             <video {{ $i === 0 ? 'autoplay' : '' }} muted loop playsinline preload="{{ $i === 0 ? 'auto' : 'metadata' }}"
-                                   class="w-full h-full object-cover" @if($banner->desktop_image) poster="{{ $banner->desktop_image_url }}" @endif>
+                                   class="relative z-0 w-full h-full object-cover" @if($banner->desktop_image) poster="{{ $banner->desktop_image_url }}" @endif>
                                 <source src="{{ $banner->video_url }}" type="video/mp4">
                                 <p>Your browser does not support the video tag.</p>
                             </video>
@@ -32,9 +29,15 @@
                                      class="w-full h-full object-cover" width="1920" height="800" loading="{{ $i === 0 ? 'eager' : 'lazy' }}">
                             </picture>
                         @endif
-                    @if($banner->link_url)
-                        </a>
-                    @endif
+
+                        @if($banner->localized_button_text)
+                            <div style="position:absolute; bottom:3.5rem; left:50%; transform:translateX(-50%); z-index:30; display:flex; justify-content:center; width:100%; padding:0 1rem;">
+                                <a href="{{ $banner->link_url ?: '#' }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold shadow-md transition" style="background: linear-gradient(90deg,#E26A18,#FFB075); color:#fff;">
+                                    {{ $banner->localized_button_text }}
+                                    <svg style="width:1.25rem; height:1.25rem; {{ app()->getLocale() === 'ar' ? 'transform:rotate(180deg);' : '' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                                </a>
+                            </div>
+                        @endif
                 </div>
             @endforeach
         </div>
