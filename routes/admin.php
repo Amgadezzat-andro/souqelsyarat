@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\RoleController;
 use App\Models\ActivityLog;
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -50,7 +52,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('activity-logs', function() {
         $logs = ActivityLog::with('user')->latest('id')->paginate(50);
         return view('admin.activity-logs.index', compact('logs'));
-    })->name('activity-logs.index');
+    })->middleware('permission:activity_logs.view')->name('activity-logs.index');
 
     // Contact Messages
     Route::get('contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
@@ -67,4 +69,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Blog Management
     Route::resource('blogs', AdminBlogController::class);
+
+    // User Management (gated by users.view / users.manage in UserController)
+    Route::resource('users', UserController::class)->except(['show']);
+
+    // Roles & Permissions (super admin only)
+    Route::middleware('superadmin')->group(function () {
+        Route::resource('roles', RoleController::class)->except(['show']);
+    });
 });

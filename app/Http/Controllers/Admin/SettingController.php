@@ -7,9 +7,19 @@ use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Support\ActivityLogger;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class SettingController extends Controller
+class SettingController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:settings.view', only: ['edit']),
+            new Middleware('permission:settings.manage', only: ['update']),
+        ];
+    }
+
     public function edit()
     {
         $settings = [

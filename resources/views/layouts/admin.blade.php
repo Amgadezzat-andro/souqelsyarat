@@ -94,22 +94,29 @@
                         </a>
                     </div>
 
+                    @php $u = auth()->user(); @endphp
+                    @if($u->hasPermission('brands.view') || $u->hasPermission('car_models.view') || $u->hasPermission('cars.view') || $u->hasPermission('offers.view'))
                     <div class="mb-6">
                         <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Inventory</p>
+                        @if($u->hasPermission('brands.view'))
                         <a href="{{ route('admin.brands.index') }}" class="sidebar-link {{ request()->routeIs('admin.brands.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                             </svg>
                             <span class="font-medium">Brands</span>
                         </a>
+                        @endif
 
+                        @if($u->hasPermission('car_models.view'))
                         <a href="{{ route('admin.car-models.index') }}" class="sidebar-link {{ request()->routeIs('admin.car-models.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                             </svg>
                             <span class="font-medium">Car Models</span>
                         </a>
+                        @endif
 
+                        @if($u->hasPermission('cars.view'))
                         <a href="{{ route('admin.cars.index') }}" class="sidebar-link {{ request()->routeIs('admin.cars.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
@@ -117,15 +124,20 @@
                             <span class="font-medium">Cars</span>
                             <span class="ml-auto bg-brand-primary/10 text-brand-primary text-xs px-2 py-1 rounded-full">{{ \App\Models\Car::count() }}</span>
                         </a>
+                        @endif
 
+                        @if($u->hasPermission('offers.view'))
                         <a href="{{ route('admin.offers.index') }}" class="sidebar-link {{ request()->routeIs('admin.offers.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
                             </svg>
                             <span class="font-medium">Offers</span>
                         </a>
+                        @endif
                     </div>
+                    @endif
 
+                    @if($u->hasPermission('leads.view'))
                     <div class="mb-6">
                         <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Sales</p>
                         <a href="{{ route('admin.leads.index') }}" class="sidebar-link {{ request()->routeIs('admin.leads.*') ? 'active' : '' }}">
@@ -141,31 +153,58 @@
                             @endif
                         </a>
                     </div>
+                    @endif
 
+                    @if($u->hasPermission('banners.view') || $u->hasPermission('reviews.view') || $u->hasPermission('blogs.view'))
                     <div class="mb-6">
                         <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Content</p>
+                        @if($u->hasPermission('banners.view'))
                         <a href="{{ route('admin.banners.index') }}" class="sidebar-link {{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <span class="font-medium">Banners</span>
                         </a>
+                        @endif
+                        @if($u->hasPermission('reviews.view'))
                         <a href="{{ route('admin.reviews.index') }}" class="sidebar-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
                             </svg>
                             <span class="font-medium">Reviews</span>
                         </a>
+                        @endif
+                        @if($u->hasPermission('blogs.view'))
                         <a href="{{ route('admin.blogs.index') }}" class="sidebar-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                             </svg>
                             <span class="font-medium">Blog Posts</span>
                         </a>
+                        @endif
                     </div>
+                    @endif
 
+                    @if($u->hasPermission('settings.view') || $u->hasPermission('activity_logs.view') || $u->hasPermission('contact_messages.view') || $u->hasPermission('users.view') || $u->isSuperAdmin())
                     <div class="mb-6">
                         <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">System</p>
+                        @if($u->hasPermission('users.view'))
+                        <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                            <span class="font-medium">Users</span>
+                        </a>
+                        @endif
+                        @if($u->isSuperAdmin())
+                        <a href="{{ route('admin.roles.index') }}" class="sidebar-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                            <span class="font-medium">Roles &amp; Permissions</span>
+                        </a>
+                        @endif
+                        @if($u->hasPermission('settings.view'))
                         <a href="{{ route('admin.settings.edit') }}" class="sidebar-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.757.426 1.757 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.757-2.924 1.757-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.757-.426-1.757-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.273.07 2.573-1.065z" />
@@ -173,19 +212,25 @@
                             </svg>
                             <span class="font-medium">Settings</span>
                         </a>
+                        @endif
+                        @if($u->hasPermission('activity_logs.view'))
                         <a href="{{ route('admin.activity-logs.index') }}" class="sidebar-link {{ request()->routeIs('admin.activity-logs.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-6h6v6m3 4H6a2 2 0 01-2-2V7c0-1.1.9-2 2-2h3l2-2h2l2 2h3a2 2 0 012 2v12a2 2 0 01-2 2z" />
                             </svg>
                             <span class="font-medium">Activity Logs</span>
                         </a>
+                        @endif
+                        @if($u->hasPermission('contact_messages.view'))
                         <a href="{{ route('admin.contact-messages.index') }}" class="sidebar-link {{ request()->routeIs('admin.contact-messages.*') ? 'active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h6m8 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v12z" />
                             </svg>
                             <span class="font-medium">Contact Messages</span>
                         </a>
+                        @endif
                     </div>
+                    @endif
                 </nav>
 
                 <!-- User Menu -->
@@ -193,7 +238,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <p class="text-sm font-medium">{{ auth()->user()->name }}</p>
-                            <p class="text-xs text-gray-400">{{ auth()->user()->role }}</p>
+                            <p class="text-xs text-gray-400">{{ auth()->user()->role?->display_name ?? '—' }}</p>
                         </div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf

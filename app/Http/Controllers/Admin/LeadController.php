@@ -8,9 +8,19 @@ use App\Models\LeadNote;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Support\ActivityLogger;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class LeadController extends Controller
+class LeadController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:leads.view', only: ['index', 'show', 'exportCsv']),
+            new Middleware('permission:leads.manage', only: ['updateStatus', 'addNote', 'destroy']),
+        ];
+    }
+
     public function index(Request $request)
     {
         $query = Lead::query();

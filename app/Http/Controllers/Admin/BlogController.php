@@ -8,9 +8,19 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Support\ActivityLogger;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class BlogController extends Controller
+class BlogController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:blogs.view', only: ['index', 'show']),
+            new Middleware('permission:blogs.manage', only: ['create', 'store', 'edit', 'update', 'destroy']),
+        ];
+    }
+
     public function index(Request $request)
     {
         $query = Blog::query();

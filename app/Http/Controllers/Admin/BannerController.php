@@ -9,9 +9,19 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use App\Support\ActivityLogger;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class BannerController extends Controller
+class BannerController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:banners.view', only: ['index', 'show']),
+            new Middleware('permission:banners.manage', only: ['create', 'store', 'edit', 'update', 'destroy', 'toggleStatus', 'reorder']),
+        ];
+    }
+
     public function index()
     {
         $banners = Banner::orderBy('category')->ordered()->get();

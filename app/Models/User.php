@@ -21,7 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+        'role_id',
     ];
 
     /**
@@ -47,14 +47,41 @@ class User extends Authenticatable
         ];
     }
 
-    /*\n     |--------------------------------------------------------------------------\n     | Role Helpers\n     |--------------------------------------------------------------------------\n     | Simple convenience methods for checking the user's role. Keeps views and\n     | policies clean and allows future expansion (e.g. additional roles).\n     */
-    public function isAdmin(): bool
+    /*
+     |--------------------------------------------------------------------------
+     | Roles & Permissions
+     |--------------------------------------------------------------------------
+     */
+
+    /**
+     * The role assigned to this user.
+     */
+    public function role()
     {
-        return $this->role === 'admin';
+        return $this->belongsTo(\App\Models\Role::class);
     }
 
-    public function isSales(): bool
+    /**
+     * Whether the user's role grants the given permission.
+     */
+    public function hasPermission(string $permission): bool
     {
-        return $this->role === 'sales';
+        return $this->role ? $this->role->hasPermission($permission) : false;
+    }
+
+    /**
+     * Whether the user holds the super-admin role.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->role?->is_super_admin === true;
+    }
+
+    /**
+     * Whether the user has any admin role (can reach the CMS).
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role_id !== null;
     }
 }

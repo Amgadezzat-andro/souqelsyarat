@@ -5,9 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ContactMessageController extends Controller
+class ContactMessageController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:contact_messages.view', only: ['index', 'show']),
+            new Middleware('permission:contact_messages.manage', only: ['destroy']),
+        ];
+    }
+
     public function index(Request $request)
     {
         $query = ContactMessage::query()->latest();

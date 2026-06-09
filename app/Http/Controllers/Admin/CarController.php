@@ -12,9 +12,19 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 use App\Support\ActivityLogger;
 use App\Jobs\OptimizeCarImage;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class CarController extends Controller
+class CarController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:cars.view', only: ['index', 'show']),
+            new Middleware('permission:cars.manage', only: ['create', 'store', 'edit', 'update', 'destroy', 'reorderImages', 'regenerateImages']),
+        ];
+    }
+
     public function index(Request $request)
     {
         $query = Car::with('carModel.brand');

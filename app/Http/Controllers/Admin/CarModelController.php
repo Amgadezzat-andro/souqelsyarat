@@ -7,9 +7,19 @@ use App\Models\CarModel;
 use App\Models\Brand;
 use Illuminate\Http\Request;
 use App\Support\ActivityLogger;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class CarModelController extends Controller
+class CarModelController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:car_models.view', only: ['index', 'show']),
+            new Middleware('permission:car_models.manage', only: ['create', 'store', 'edit', 'update', 'destroy']),
+        ];
+    }
+
     public function index()
     {
         $carModels = CarModel::with('brand')->withCount('cars')->paginate(20);

@@ -19,7 +19,9 @@ class IsAdmin
             return redirect()->route('login');
         }
 
-        if (auth()->user()->role !== 'admin') {
+        // Any user with an assigned role may reach the CMS; per-section
+        // access is enforced by the "permission" middleware.
+        if (!auth()->user()->role_id) {
             abort(403, 'Unauthorized access.');
         }
 
